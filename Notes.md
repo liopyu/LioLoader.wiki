@@ -50,6 +50,18 @@ They will be recreated automatically at startup.
 
 ---
 
+## CurseForge Instance Datapacks Support
+
+For compatibility with the CurseForge app and standard modpack layouts, LioLoader also scans the default instance datapacks folder:
+
+- `instance/datapacks/`
+
+Datapacks placed here are automatically discovered and loaded alongside packs in `instance/lioloader/data`.
+
+Both locations participate in the same pack selection and load-order system, allowing priorities to be defined consistently across folders.
+
+---
+
 ## Version Compatibility
 
 - LioLoader follows Minecraft’s pack format rules.
