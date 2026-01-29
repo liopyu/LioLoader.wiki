@@ -1,4 +1,4 @@
-LioLoader uses a `lioloader` folder inside your Minecraft instance directory.
+LioLoader uses a dedicated `lioloader` folder inside your Minecraft instance directory.
 
 All required folders and files are generated automatically on first launch.
 
@@ -7,28 +7,24 @@ All required folders and files are generated automatically on first launch.
 ## Generated Layout
 
 ```
-
 instance/lioloader/
 ├─ data/
 ├─ resourcepacks/
 ├─ datapack_load_order.json
 └─ resourcepack_load_order.json
-
 ```
 
 If any of these folders or files are missing, LioLoader will recreate them at startup.
 
 ---
 
-## Datapacks Folder
+## Datapacks Folder (Global)
 
 ```
-
 instance/lioloader/data/
-
 ```
 
-Anything placed here is treated as a global datapack.
+Anything placed here is treated as a **global datapack** and applied to all worlds.
 
 Supported formats:
 
@@ -36,62 +32,73 @@ Supported formats:
 
 ### Zip Packs
 
-- Any `*.zip` file is treated as a pack.
-- The zip must contain:
-  - `pack.mcmeta`
-  - `data/`
+* Any `*.zip` file is treated as a datapack.
+* The zip must contain:
+
+  * `pack.mcmeta`
+  * `data/`
 
 ---
 
 ### Normal Pack Folders
 
-A folder is treated as a pack if it contains:
+A folder is treated as a datapack if it contains:
 
-- `pack.mcmeta`
-- `data/`
+* `pack.mcmeta`
+* `data/`
 
 Example:
 
 ```
-
 instance/lioloader/data/MyDatapack/
 ├─ pack.mcmeta
 └─ data/
-
 ```
 
 ---
 
 ### Nested Datapack Folders
 
-Datapacks may be stored inside nested directories as long as the actual pack root contains:
+Datapacks may be stored inside nested directories, as long as the actual pack root contains:
 
-- `pack.mcmeta`
-- `data/`
+* `pack.mcmeta`
+* `data/`
 
 Example:
 
 ```
-
 instance/lioloader/data/somefolder/
 ├─ pack.mcmeta
 └─ data/
-
 ```
 
-This allows you to organize datapacks however you want without breaking detection.
+This allows arbitrary organization without breaking pack detection.
 
 ---
 
-## Resource Packs Folder
+## Standard Instance Datapacks Support
+
+In addition to the `lioloader/data` folder, LioLoader also automatically loads datapacks found in:
 
 ```
+instance/datapacks/
+```
 
+This is provided for compatibility with launchers such as **CurseForge**, which commonly place datapacks in this location.
+
+* Datapacks in `instance/datapacks` follow the same validation rules as normal datapacks
+* Both zip packs and folder packs are supported
+* These packs are merged into the global datapack set at world load
+
+---
+
+## Resource Packs Folder (Global)
+
+```
 instance/lioloader/resourcepacks/
-
 ```
 
-Anything placed here is treated as a global resource pack.
+Anything placed here is treated as a **global resource pack**.
 
 Supported formats:
 
@@ -99,28 +106,27 @@ Supported formats:
 
 ### Zip Packs
 
-- Any `*.zip` file is treated as a pack.
-- The zip must contain:
-  - `pack.mcmeta`
-  - `assets/`
+* Any `*.zip` file is treated as a resource pack.
+* The zip must contain:
+
+  * `pack.mcmeta`
+  * `assets/`
 
 ---
 
 ### Normal Pack Folders
 
-A folder is treated as a pack if it contains:
+A folder is treated as a resource pack if it contains:
 
-- `pack.mcmeta`
-- `assets/`
+* `pack.mcmeta`
+* `assets/`
 
 Example:
 
 ```
-
 instance/lioloader/resourcepacks/MyGlobalRP/
 ├─ pack.mcmeta
 └─ assets/
-
 ```
 
 ---
@@ -130,11 +136,9 @@ instance/lioloader/resourcepacks/MyGlobalRP/
 These files are generated automatically if missing:
 
 ```
-
 instance/lioloader/datapack_load_order.json
 instance/lioloader/resourcepack_load_order.json
-
-````
+```
 
 Each file contains an `order` array:
 
@@ -146,27 +150,23 @@ Each file contains an `order` array:
     "lowest_priority_example"
   ]
 }
-````
+```
 
 ---
 
 ## How Ordering Works
 
-* Packs listed first are treated as higher priority.
-* Packs not listed still load normally using Minecraft defaults.
-* Packs with lower priority overwrite packs with higher priority that are read first.
+* Packs listed earlier are treated as higher priority
+* Packs not listed still load normally using Minecraft defaults
+* Lower-priority packs can override content from higher-priority packs that were loaded first
 
 ---
 
 ## Pack ID Notes
 
-* For zip packs, reference the name with or without `.zip`:
+* Zip packs may be referenced with or without `.zip`:
 
   * `my_pack.zip` or `my_pack`
-
-* For folder packs, use the folder name:
+* Folder packs use the folder name:
 
   * `my_pack_folder`
-
-````
-
