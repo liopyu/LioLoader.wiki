@@ -46,7 +46,7 @@ instance/lioloader/data/MyGlobalPack/
 
 ```
 
-LioLoader optionally also supports the generic /datapacks folder for launcher compatibility. This will load in both .zip files as well as unzipped packs with a pack.mcmeta file inside.
+LioLoader optionally also supports the generic /datapacks folder for launcher compatibility. This will load in both .zip files as well as unzipped packs with a pack.mcmeta file inside automatically on world load.
 ```
 instance/datapacks
 ```
