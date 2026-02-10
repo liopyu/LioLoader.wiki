@@ -1,6 +1,7 @@
 LioLoader adds **global datapacks** and **global resource packs** to your Minecraft instance by automatically scanning special folders inside your game directory.
 
 This allows you to keep packs **outside of individual worlds** and apply them consistently across all worlds and local servers without copying files into every save.
+On first launch, LioLoader will automatically create all required folders and configuration files.
 
 ---
 
@@ -8,18 +9,6 @@ This allows you to keep packs **outside of individual worlds** and apply them co
 
 - Server-side only for datapacks  
 - Client-side required if you use the global **resource pack** loader  
-
----
-
-## Installation
-
-1. Install Architectury API.
-2. Install LioLoader for your mod loader (Fabric or NeoForge).
-3. Start the game or server once.
-
-On first launch, LioLoader will automatically create all required folders and configuration files.
-
-You do **not** need to manually create anything.
 
 ---
 
