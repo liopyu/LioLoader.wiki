@@ -6,7 +6,6 @@ This allows you to keep packs **outside of individual worlds** and apply them co
 
 ## Requirements
 
-- Architectury API  
 - Server-side only for datapacks  
 - Client-side required if you use the global **resource pack** loader  
 
